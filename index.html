@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería Privada | Yoleidy Reyes Photography</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- ESTILOS GENERALES Y PALETA DE COLORES --- */
+        :root {
+            --primary-dark: #2c3e50; /* Azul Marino (Fotografía/Profesional) */
+            --accent-school: #f39c12; /* Amarillo Dorado (Escolar/Calidez) */
+            --bg-light: #ecf0f1; /* Gris muy claro (Fondo) */
+            --text-main: #333;
+            --text-muted: #7f8c8d;
+            --white: #ffffff;
+            --success-green: #27ae60;
+            --wsp-green: #25D366;
+            --shadow: 0 10px 25px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente moderna */
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL (EL "MARCO") --- */
+        .main-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 480px;
+            overflow: hidden; /* Para que la cabecera no se salga */
+            transition: var(--transition);
+        }
+
+        /* --- CABECERA DE LA PÁGINA (BRANDING) --- */
+        .header {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-school);
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .site-title {
+            font-size: 14px;
+            font-weight: 300;
+            margin: 5px 0 0 0;
+            opacity: 0.8;
+            letter-spacing: 2px;
+        }
+
+        .camera-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: var(--accent-school);
+        }
+
+        /* --- CUERPO DE LA TARJETA (FORMULARIO Y RESULTADOS) --- */
+        .content {
+            padding: 40px 30px;
+        }
+
+        .instruction-text {
+            color: var(--text-muted);
+            font-size: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* --- DISEÑO DEL INPUT Y BOTÓN --- */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px 15px 15px 50px; /* Espacio para el icono */
+            border: 2px solid #dcdde1;
+            border-radius: 10px;
+            font-size: 16px;
+            text-transform: uppercase;
+            text-align: center;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--accent-school);
+            box-shadow: 0 0 10px rgba(243, 156, 18, 0.1);
+        }
+
+        .btn-search {
+            background-color: var(--accent-school);
+            color: var(--white);
+            border: none;
+            padding: 15px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-search:hover {
+            background-color: #e67e22; /* Un tono más oscuro al pasar el mouse */
+            transform: translateY(-2px);
+        }
+
+        /* --- ESTADOS: CARGANDO Y ERROR --- */
+        .status-msg {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .loading { color: var(--primary-dark); }
+        .error { color: #e74c3c; font-weight: bold; }
+
+        /* --- SECCIÓN DE RESULTADOS (OCULTA POR DEFECTO) --- */
+        #resultado {
+            display: none;
+            margin-top: 35px;
+            border-top: 2px solid var(--bg-light);
+            padding-top: 25px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-box {
+            background-color: rgba(39, 174, 96, 0.1);
+            border-left: 5px solid var(--success-green);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .student-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--success-green);
+            margin: 0;
+        }
+
+        .success-text {
+            font-size: 14px;
+            color: var(--text-main);
+            margin: 5px 0 0 0;
+        }
+
+        /* --- BOTONES DE ACCIÓN FINAL --- */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn-final {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-final:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-photos { background-color: var(--primary-dark); }
+        .btn-photos:hover { background-color: #1a252f; }
+
+        .btn-whatsapp { background-color: var(--wsp-green); }
+        .btn-whatsapp:hover { background-color: #1ebe58; }
+
+        /* --- FOOTER (CRÉDITOS) --- */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="main-container">
+    <div class="main-card">
+        <div class="header">
+            <i class="fas fa-camera-retro camera-icon"></i>
+            <h1 class="brand-name">Yoleidy Reyes</h1>
+            <p class="site-title">PHOTOGRAPHY</p>
+        </div>
+
+        <div class="content">
+            <p class="instruction-text">
+                <i class="fas fa-user-graduation" style="color: var(--accent-school);"></i> 
+                ¡Bienvenido! Ingresa el **código único** que te proporcionamos para acceder a la galería privada de tu hijo/a.
+            </p>
+            
+            <div class="input-group">
+                <i class="fas fa-key input-icon"></i>
+                <input type="text" id="codigoInput" placeholder="EJ: JUAN2024" autocomplete="off" maxlength="15">
+            </div>
+
+            <button onclick="buscarAlbum()" class="btn-search">
+                <i class="fas fa-images"></i>
+                Ver Mis Fotos
+            </button>
+
+            <div id="loading" class="status-msg loading">
+                <i class="fas fa-spinner fa-spin"></i> Validando código de forma segura...
+            </div>
+            <div id="errorMsg" class="status-msg error"></div>
+
+            <div id="resultado">
+                <div class="welcome-box">
+                    <p class="student-name" id="nombreEstudiante"></p>
+                    <p class="success-text">¡Código validado correctamente!</p>
+                </div>
+                
+                <p class="instruction-text" style="font-size: 14px; margin-bottom: 20px;">
+                    Haz clic abajo para abrir el álbum en **Google Fotos**. Desde allí podrás verlas en alta calidad, descargarlas o guardarlas.
+                </p>
+                
+                <div class="action-buttons">
+                    <a id="linkAlbum" href="#" target="_blank" class="btn-final btn-photos">
+                        <i class="fab fa-google"></i>
+                        Abrir Álbum de Fotos
+                    </a>
+                    <a id="linkWsp" href="#" target="_blank" class="btn-final btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        Compartir por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2024 Yoleidy Reyes Photography. Todos los derechos reservados.<br>
+        Sistema de Galería Escolar Privada.
+    </div>
+</div>
+
+<script>
+    // ⚠️ REEMPLAZA EL ENLACE DE ABAJO POR TU URL DE GOOGLE APPS SCRIPT
+    // Asegúrate de copiar el enlace completo que empieza con https://script.google.com/...
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzRsi85ye1OmWaYdT1qEawW4BXSDf3XuyAwT9QpjrD3l7YE0Lhzj8XWDBWm-DUSQHs/exec";
+
+    async function buscarAlbum() {
+        const codigo = document.getElementById('codigoInput').value.trim();
+        const errorMsg = document.getElementById('errorMsg');
+        const loading = document.getElementById('loading');
+        const resultado = document.getElementById('resultado');
+        const nombreEstudiante = document.getElementById('nombreEstudiante');
+        const linkAlbum = document.getElementById('linkAlbum');
+        const linkWsp = document.getElementById('linkWsp');
+
+        // Ocultar estados anteriores
+        errorMsg.style.display = 'none';
+        resultado.style.display = 'none';
+        
+        if (!codigo) {
+            errorMsg.innerText = "⚠️ Por favor, escribe un código.";
+            errorMsg.style.display = 'block';
+            return;
+        }
+
+        loading.style.display = 'block';
+
+        try {
+            // Llamada segura a nuestro servidor de Google Sheets
+            const response = await fetch(`${WEB_APP_URL}?codigo=${encodeURIComponent(codigo)}`);
+            
+            if (!response.ok) throw new Error('Error en la red');
+            
+            const data = await response.json();
+
+            loading.style.display = 'none';
+
+            if (data.status === "success") {
+                // Formatear el nombre: ¡Hola, familia de [Nombre]!
+                nombreEstudiante.innerText = `¡Hola, familia de ${data.nombre}!`;
+                linkAlbum.href = data.enlace;
+                
+                // Configurar mensaje automático para WhatsApp
+                const mensajeWsp = `¡Hola! Aquí puedes ver las fotos escolares de ${data.nombre}: ${data.enlace} — Yoleidy Reyes Photography`;
+                linkWsp.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensajeWsp)}`;
+                
+                // Mostrar el panel de éxito con animación
+                resultado.style.display = 'block';
+            } else {
+                errorMsg.innerText = `❌ ${data.message || "Código no encontrado."}`;
+                errorMsg.style.display = 'block';
+            }
+        } catch (error) {
+            loading.style.display = 'none';
+            errorMsg.innerText = "📡 Hubo un error de conexión. Inténtalo de nuevo o contáctanos.";
+            errorMsg.style.display = 'block';
+            console.error(error);
+        }
+    }
+</script>
+
+</body>
+</html>
